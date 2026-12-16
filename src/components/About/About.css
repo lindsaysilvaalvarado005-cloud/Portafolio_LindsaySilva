@@ -1,3 +1,7 @@
+.about {
+  padding-bottom: 96px;
+}
+
 .hp-meter {
   display: flex;
   align-items: center;

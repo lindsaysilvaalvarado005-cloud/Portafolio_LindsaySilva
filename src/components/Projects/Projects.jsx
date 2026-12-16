@@ -185,7 +185,6 @@ function Projects() {
                 <ProjectArt id={item.id} />
               </div>
               <div className="project-card__body">
-                <h3 className="project-card__name">{item.name}</h3>
                 <div className="tag-row">
                   {item.tags.map((tag) => (
                     <span key={tag} className="tag">
