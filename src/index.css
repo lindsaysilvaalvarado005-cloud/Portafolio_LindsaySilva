@@ -9,7 +9,6 @@
 
   --border: 2px solid var(--berry);
   --shadow: 4px 4px 0 var(--berry);
-  --shadow-smoke: 4px 4px 0 var(--smoke);
 
   --pixel: 'Press Start 2P', monospace;
   --mono: 'Space Mono', monospace;
@@ -304,33 +303,6 @@ img {
 /* =========================================================
    Animations
    ========================================================= */
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 @keyframes pop-in {
   from {
