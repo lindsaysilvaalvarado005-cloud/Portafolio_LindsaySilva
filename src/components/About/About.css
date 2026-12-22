@@ -23,6 +23,37 @@
   margin-top: 14px;
 }
 
+.about__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.about__meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 2px solid var(--berry);
+  background: var(--surface);
+}
+
+.about__meta-label {
+  color: var(--smoke);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.about__meta-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 @media (max-width: 560px) {
   .about {
     padding-bottom: 64px;
@@ -31,5 +62,9 @@
   .about__paragraph {
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  .about__meta {
+    grid-template-columns: 1fr;
   }
 }

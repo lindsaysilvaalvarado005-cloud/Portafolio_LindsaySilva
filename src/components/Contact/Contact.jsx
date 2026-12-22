@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { copyText } from '../../utils'
+import { useState } from 'react'
 import { PixelIcon, WindowDots } from '../Icons/Icons'
 import './Contact.css'
 
@@ -10,20 +9,6 @@ const WHATSAPP = '+593 096 203 3092'
 function Contact() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [sent, setSent] = useState(false)
-  const [copied, setCopied] = useState('')
-  const copyTimer = useRef(null)
-
-  useEffect(() => {
-    return () => clearTimeout(copyTimer.current)
-  }, [])
-
-  const handleCopy = async (kind, value) => {
-    const ok = await copyText(value)
-    if (!ok) return
-    setCopied(kind)
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopied(''), 2400)
-  }
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -49,7 +34,12 @@ function Contact() {
             <span className="contact__avatar" aria-hidden="true">
               <PixelIcon name="penguin" size={40} />
             </span>
-            <h2 className="contact__title">¡Contáctame!</h2>
+            <h2 className="contact__title">
+              <span className="contact__title-icon" aria-hidden="true">
+                <PixelIcon name="mail" size={16} />
+              </span>
+              ¡Contáctame!
+            </h2>
           </div>
         </div>
 
@@ -63,14 +53,6 @@ function Contact() {
                 <span className="contact-card__label">CORREO</span>
                 <span className="contact-card__value">{EMAIL}</span>
               </div>
-              <button
-                type="button"
-                className="card-btn card-btn--outline contact-card__copy"
-                onClick={() => handleCopy('email', EMAIL)}
-                aria-label="Copiar correo electrónico"
-              >
-                {copied === 'email' ? '¡Copiado!' : 'Copiar'}
-              </button>
             </div>
           </article>
 
@@ -82,16 +64,7 @@ function Contact() {
               <div className="contact-card__text">
                 <span className="contact-card__label">WHATSAPP</span>
                 <span className="contact-card__value">{WHATSAPP}</span>
-                <span className="contact-card__hint">Toca para copiar el número</span>
               </div>
-              <button
-                type="button"
-                className="card-btn card-btn--outline contact-card__copy"
-                onClick={() => handleCopy('whatsapp', WHATSAPP)}
-                aria-label="Copiar número de WhatsApp"
-              >
-                {copied === 'whatsapp' ? '¡Copiado!' : 'Copiar'}
-              </button>
             </div>
           </article>
         </div>

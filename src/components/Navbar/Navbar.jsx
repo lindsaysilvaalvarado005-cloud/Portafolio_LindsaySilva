@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { PixelIcon } from '../Icons/Icons'
 import './Navbar.css'
 
 const NAV_LINKS = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'contacto', label: 'Contacto' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'proyectos', label: 'Proyectos' },
+  { label: 'Inicio', to: '/' },
+  { label: 'Sobre mí', to: '/#sobre-mi', hash: 'sobre-mi' },
+  { label: 'Contacto', to: '/#contacto', hash: 'contacto' },
+  { label: 'Experiencia', to: '/experiencia' },
+  { label: 'Proyectos', to: '/proyectos' },
 ]
 
 const MENU_ARIA = 'Abrir menú de navegación'
@@ -15,6 +16,7 @@ const CLOSE_MENU_ARIA = 'Cerrar menú de navegación'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -25,23 +27,27 @@ function Navbar() {
     return () => document.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  const goTo = (id) => {
-    setMenuOpen(false)
-    const target = document.getElementById(id)
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const isLinkActive = (link, isNavActive) => {
+    if (link.hash) {
+      return location.pathname === '/' && location.hash === `#${link.hash}`
+    }
+    if (link.to === '/') {
+      return isNavActive && !location.hash
+    }
+    return isNavActive
   }
 
   return (
     <header className="navbar">
       <div className="shell navbar__inner">
-        <button type="button" className="brand" onClick={() => goTo('inicio')} aria-label="Lin.">
+        <NavLink to="/" className="brand" onClick={() => setMenuOpen(false)} aria-label="Lin.">
           <span className="brand__mark" aria-hidden="true">
             <PixelIcon name="terminal" size={16} />
           </span>
           <span className="brand__text">
             Lin<span className="brand__dot">.</span>
           </span>
-        </button>
+        </NavLink>
 
         <button
           type="button"
@@ -61,10 +67,17 @@ function Navbar() {
         >
           <ul className="navbar__links">
             {NAV_LINKS.map((link) => (
-              <li key={link.id}>
-                <button type="button" className="nav-link" onClick={() => goTo(link.id)}>
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    `nav-link${isLinkActive(link, isActive) ? ' active' : ''}`
+                  }
+                  onClick={() => setMenuOpen(false)}
+                >
                   {link.label}
-                </button>
+                </NavLink>
               </li>
             ))}
           </ul>

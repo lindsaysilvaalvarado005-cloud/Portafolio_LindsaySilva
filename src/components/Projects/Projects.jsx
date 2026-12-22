@@ -6,9 +6,9 @@ const PROJECTS = [
   {
     id: 'p1',
     file: 'proyecto_01.exe',
-    name: 'Portafolio Retro',
-    desc: 'Portafolio personal de una sola página con estética 16-bit, diseño responsive y cambio de idioma ES / EN.',
-    tags: ['HTML', 'CSS'],
+    name: 'Proyecto 1',
+    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    tags: ['Lorem', 'Ipsum'],
     buttons: [
       { kind: 'code', label: 'Ver Código ▶' },
       { kind: 'demo', label: 'Demo' },
@@ -17,9 +17,9 @@ const PROJECTS = [
   {
     id: 'p2',
     file: 'proyecto_02.exe',
-    name: 'Gestor de Tareas POO',
-    desc: 'Aplicación de consola para organizar tareas usando clases, herencia y colecciones en Java.',
-    tags: ['Java', 'POO'],
+    name: 'Proyecto 2',
+    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    tags: ['Lorem', 'Ipsum'],
     buttons: [
       { kind: 'code', label: 'Ver Código ▶' },
       { kind: 'details', label: 'Detalles' },
@@ -28,9 +28,9 @@ const PROJECTS = [
   {
     id: 'p3',
     file: 'proyecto_03.exe',
-    name: 'Bot de Terminal Linux',
-    desc: 'Script en Python y C++ que automatiza tareas del sistema mediante comandos personalizados.',
-    tags: ['Python', 'C++'],
+    name: 'Proyecto 3',
+    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    tags: ['Lorem', 'Ipsum'],
     buttons: [
       { kind: 'code', label: 'Ver Código ▶' },
       { kind: 'details', label: 'Detalles' },

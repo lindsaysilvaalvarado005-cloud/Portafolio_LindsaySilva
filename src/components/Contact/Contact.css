@@ -30,6 +30,10 @@
 }
 
 .contact__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin: 0;
   font-family: var(--pixel);
   font-size: clamp(16px, 3vw, 24px);
@@ -37,6 +41,18 @@
   line-height: 1.6;
   text-align: center;
   text-shadow: 2px 2px 0 var(--lavender);
+}
+
+.contact__title-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--border);
+  background: var(--lavender);
+  color: var(--berry);
+  box-shadow: 2px 2px 0 var(--berry);
 }
 
 .contact__cards {
@@ -85,17 +101,6 @@
   font-weight: 700;
 }
 
-.contact-card__hint {
-  color: var(--smoke);
-  font-family: var(--sans);
-  font-size: 10px;
-}
-
-.contact-card__copy {
-  flex-shrink: 0;
-  margin-left: auto;
-}
-
 .contact-form {
   width: 100%;
   max-width: 640px;
@@ -133,9 +138,6 @@
   font-family: var(--sans);
   font-size: 14px;
   outline: none;
-  transition:
-    background 0.1s steps(2, end),
-    box-shadow 0.1s steps(2, end);
 }
 
 .field textarea {
@@ -167,7 +169,6 @@
   border: var(--border);
   background: var(--lavender);
   box-shadow: 3px 3px 0 var(--berry);
-  animation: pop-in 0.16s steps(3, end);
 }
 
 .form-success__prompt {
@@ -201,17 +202,13 @@
 }
 
 @media (max-width: 560px) {
-  .contact-card__body {
-    flex-wrap: wrap;
-  }
-
-  .contact-card__copy {
-    width: 100%;
-    margin-left: 0;
-  }
-
   .contact__banner-body {
     padding: 20px 14px 24px;
+  }
+
+  .contact__title {
+    flex-direction: column;
+    gap: 8px;
   }
 
   .contact-form__body {
